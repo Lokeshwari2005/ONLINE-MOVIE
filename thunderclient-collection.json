@@ -1,0 +1,160 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Movie Ticket Booking System",
+  "collectionId": "movie-ticket-booking-system",
+  "dateExported": "2026-07-13T11:10:04.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "containerId": "",
+      "sortNum": 10000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Register",
+      "url": "http://localhost:5000/register",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"testuser@example.com\",\n  \"phone\": \"9999988888\",\n  \"password\": \"password123\"\n}"
+      }
+    },
+    {
+      "containerId": "",
+      "sortNum": 20000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Login",
+      "url": "http://localhost:5000/login",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"login\": \"Test User\",\n  \"password\": \"password123\"\n}"
+      }
+    },
+    {
+      "containerId": "",
+      "sortNum": 30000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Get Movies",
+      "url": "http://localhost:5000/movies",
+      "method": "GET"
+    },
+    {
+      "containerId": "",
+      "sortNum": 40000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Get Screens",
+      "url": "http://localhost:5000/screens",
+      "method": "GET"
+    },
+    {
+      "containerId": "",
+      "sortNum": 50000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Get Shows",
+      "url": "http://localhost:5000/shows",
+      "method": "GET"
+    },
+    {
+      "containerId": "",
+      "sortNum": 60000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Get Seats",
+      "url": "http://localhost:5000/seats",
+      "method": "GET"
+    },
+    {
+      "containerId": "",
+      "sortNum": 70000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Book Ticket",
+      "url": "http://localhost:5000/bookings",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"user_id\": 1,\n  \"show_id\": 9,\n  \"seat_id\": 2,\n  \"total_tickets\": 1,\n  \"total_amount\": 150.00\n}"
+      }
+    },
+    {
+      "containerId": "",
+      "sortNum": 80000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Get Bookings by User",
+      "url": "http://localhost:5000/bookings/1",
+      "method": "GET"
+    },
+    {
+      "containerId": "",
+      "sortNum": 90000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Get Snacks",
+      "url": "http://localhost:5000/snacks",
+      "method": "GET"
+    },
+    {
+      "containerId": "",
+      "sortNum": 100000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Order Snacks",
+      "url": "http://localhost:5000/snack-orders",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "[\n  {\n    \"booking_id\": 1,\n    \"snack_id\": 1,\n    \"quantity\": 2,\n    \"total\": 240.00\n  },\n  {\n    \"booking_id\": 1,\n    \"snack_id\": 3,\n    \"quantity\": 1,\n    \"total\": 90.00\n  }\n]"
+      }
+    },
+    {
+      "containerId": "",
+      "sortNum": 110000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Get Offers",
+      "url": "http://localhost:5000/offers",
+      "method": "GET"
+    },
+    {
+      "containerId": "",
+      "sortNum": 120000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Submit Student Verification",
+      "url": "http://localhost:5000/student-verification",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"user_id\": 1,\n  \"college_name\": \"Dharmapuri Institute of Technology\",\n  \"id_card_image\": \"student_id_1.jpg\"\n}"
+      }
+    },
+    {
+      "containerId": "",
+      "sortNum": 130000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Record Payment",
+      "url": "http://localhost:5000/payments",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"booking_id\": 1,\n  \"payment_method\": \"UPI\",\n  \"transaction_id\": \"TXN123456789\",\n  \"amount\": 330.00,\n  \"payment_status\": \"Success\"\n}"
+      }
+    },
+    {
+      "containerId": "",
+      "sortNum": 140000,
+      "headers": [],
+      "colId": "movie-ticket-booking-system",
+      "name": "Get User Profile",
+      "url": "http://localhost:5000/profile/1",
+      "method": "GET"
+    }
+  ]
+}

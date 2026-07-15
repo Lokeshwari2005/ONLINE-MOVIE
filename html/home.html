@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineReserve | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <nav class="navbar">
+    <a href="home.html" class="logo">CineReserve 🎬</a>
+    <div class="nav-links">
+      <a href="home.html" class="active">Browse Movies</a>
+      <a href="profile.html">My Profile</a>
+      <span id="user-display" style="font-weight: 600; color: #fff; margin-left: 10px;">Guest</span>
+      <button id="logout-btn" class="btn-secondary" style="padding: 6px 12px; font-size: 0.85rem; display: none;">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <!-- Hero Banner -->
+    <div id="hero-banner" class="glass-panel" style="position: relative; min-height: 360px; border-radius: 24px; overflow: hidden; display: none; align-items: flex-end; padding: 48px; background: linear-gradient(to right, rgba(8, 7, 17, 0.95) 30%, rgba(8, 7, 17, 0.4) 60%, transparent 100%);">
+      <div id="hero-bg" style="position: absolute; top: 0; right: 0; bottom: 0; width: 60%; background-size: cover; background-position: center; zIndex: -1;"></div>
+      <div style="max-width: 550px; display: flex; flex-direction: column; gap: 16px; z-index: 1;">
+        <span class="badge badge-primary" style="align-self: flex-start;">Trending Blockbuster</span>
+        <h1 id="hero-title" style="font-size: 3rem; font-weight: 800; line-height: 1.1;">Movie Name</h1>
+        <div style="display: flex; gap: 12px; align-items: center; font-size: 0.9rem; color: var(--text-secondary);">
+          <span class="badge" id="hero-lang" style="background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border-glass);">Tamil</span>
+          <span>•</span>
+          <span id="hero-genre">Genre</span>
+          <span>•</span>
+          <span id="hero-duration">Duration</span>
+          <span>•</span>
+          <span style="color: #fbbf24; font-weight: 600;">★ <span id="hero-rating">8.5</span></span>
+        </div>
+        <p id="hero-desc" style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;"></p>
+        <button id="hero-book-btn" class="btn-primary" style="align-self: flex-start; margin-top: 12px;">Book Tickets</button>
+      </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="glass-panel" style="padding: 20px 32px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+      <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
+        <input type="text" id="search-input" class="glass-input" placeholder="Search movies...">
+      </div>
+
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 0.9rem; color: var(--text-secondary);">Language:</span>
+          <select id="lang-select" class="glass-input" style="width: 130px; padding: 8px; font-size: 0.85rem; cursor: pointer;">
+            <option value="All">All</option>
+          </select>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 0.9rem; color: var(--text-secondary);">Genre:</span>
+          <select id="genre-select" class="glass-input" style="width: 140px; padding: 8px; font-size: 0.85rem; cursor: pointer;">
+            <option value="All">All</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Movie list -->
+    <div>
+      <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+        <span>Now Showing</span>
+      </h2>
+      <div id="movies-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px;"></div>
+    </div>
+
+  </div>
+
+  <script src="js/home.js"></script>
+</body>
+</html>

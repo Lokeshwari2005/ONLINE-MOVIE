@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineReserve | Movie Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <nav class="navbar">
+    <a href="home.html" class="logo">CineReserve 🎬</a>
+    <div class="nav-links">
+      <a href="home.html">Browse Movies</a>
+      <a href="profile.html">My Profile</a>
+      <span id="user-display" style="font-weight: 600; color: #fff; margin-left: 10px;">Guest</span>
+      <button id="logout-btn" class="btn-secondary" style="padding: 6px 12px; font-size: 0.85rem; display: none;">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <a href="home.html" class="btn-secondary" style="align-self: flex-start; padding: 8px 16px;">← Back to Movies</a>
+
+    <!-- Detail grid -->
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start;">
+      
+      <!-- Poster -->
+      <div class="glass-panel" style="height: 450px; border-radius: 20px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;">
+        <img id="movie-poster" style="width: 100%; height: 100%; object-fit: cover;">
+        <div style="position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 6px; background: rgba(8, 7, 17, 0.85); border: 1px solid rgba(251, 191, 36, 0.4); padding: 6px 12px; borderRadius: 8px; color: #fbbf24; font-weight: 700;">
+          ★ <span id="movie-rating-badge">8.5</span>
+        </div>
+      </div>
+
+      <!-- Text details -->
+      <div style="display: flex; flex-direction: column; gap: 28px;">
+        <div>
+          <span class="badge badge-primary" id="movie-genre-badge" style="margin-bottom: 12px;">Genre</span>
+          <h1 id="movie-title" style="font-size: 2.8rem; font-weight: 800; letter-spacing: -1px;">Movie Name</h1>
+          <p id="movie-desc" style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.6; margin-top: 16px;"></p>
+        </div>
+
+        <div style="display: flex; gap: 40px; border-bottom: 1px solid var(--border-glass); padding-bottom: 20px;">
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; font-weight: 600;">Language</span>
+            <p id="movie-lang" style="font-size: 1.1rem; font-weight: 600; marginTop: 4px;"></p>
+          </div>
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; font-weight: 600;">Duration</span>
+            <p id="movie-duration" style="font-size: 1.1rem; font-weight: 600; marginTop: 4px;"></p>
+          </div>
+        </div>
+
+        <!-- Showtime selectors -->
+        <div>
+          <h3 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">Select Showtime</h3>
+          <div id="shows-container" style="display: flex; flex-direction: column; gap: 24px;"></div>
+        </div>
+
+        <button id="next-btn" class="btn-primary" style="align-self: flex-end; display: none; padding: 16px 36px; border-radius: 12px; font-size: 1.1rem;">Choose Seats →</button>
+      </div>
+
+    </div>
+
+    <!-- Cast and reviews grid -->
+    <div style="display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 40px; margin-top: 24px;">
+      
+      <!-- Cast -->
+      <div class="glass-panel" style="padding: 28px; border-radius: 20px;">
+        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 20px;">Cast & Crew</h3>
+        <div id="cast-list" style="display: flex; flex-direction: column; gap: 16px;"></div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="glass-panel" style="padding: 28px; border-radius: 20px; display: flex; flex-direction: column; gap: 24px;">
+        <div>
+          <h3 style="font-size: 1.25rem; font-weight: 700;">Audience Reviews</h3>
+          <div id="reviews-list" style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px; max-height: 250px; overflow-y: auto; padding-right: 4px;"></div>
+        </div>
+
+        <div style="height: 1px; background: var(--border-glass);"></div>
+
+        <!-- Add Review form -->
+        <div>
+          <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 12px;">Write a Review</h4>
+          <form id="review-form" style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; gap: 16px;">
+              <input type="text" id="reviewer-name" required placeholder="Your Name" class="glass-input" style="padding: 8px 12px; font-size: 0.85rem;">
+              <select id="review-rating" class="glass-input" style="padding: 6px 10px; font-size: 0.85rem; width: 80px; cursor: pointer;">
+                <option value="5" style="background:#0c0a1a">5 ★</option>
+                <option value="4" style="background:#0c0a1a">4 ★</option>
+                <option value="3" style="background:#0c0a1a">3 ★</option>
+                <option value="2" style="background:#0c0a1a">2 ★</option>
+                <option value="1" style="background:#0c0a1a">1 ★</option>
+              </select>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="review-comment" required placeholder="Share your thoughts about the movie..." class="glass-input" style="padding: 8px 12px; font-size: 0.85rem; flex: 1;">
+              <button type="submit" class="btn-primary" style="padding: 8px 16px; border-radius: 8px;">Submit</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>

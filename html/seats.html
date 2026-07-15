@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineReserve | Select Seats</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <nav class="navbar">
+    <a href="home.html" class="logo">CineReserve 🎬</a>
+    <div class="nav-links">
+      <a href="home.html">Browse Movies</a>
+      <a href="profile.html">My Profile</a>
+      <span id="user-display" style="font-weight: 600; color: #fff; margin-left: 10px;">Guest</span>
+      <button id="logout-btn" class="btn-secondary" style="padding: 6px 12px; font-size: 0.85rem; display: none;">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <a href="booking.html" class="btn-secondary" style="align-self: flex-start; padding: 8px 16px;">← Back to Showtime</a>
+
+    <!-- Header Details -->
+    <div class="glass-panel" style="padding: 20px 32px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h2 id="movie-title" style="font-size: 1.3rem; font-weight: 700;">Movie Name</h2>
+        <p id="show-details" style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">Screen 1 • 10:00 • Base Price: ₹150</p>
+      </div>
+      <div style="display: flex; gap: 20px; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="width: 12px; height: 12px; border-radius: 3px; border: 1px solid #06b6d4;"></span>
+          <span style="font-size: 0.85rem; color: var(--text-secondary);">Silver</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="width: 12px; height: 12px; border-radius: 3px; border: 1px solid #fbbf24;"></span>
+          <span style="font-size: 0.85rem; color: var(--text-secondary);">Gold</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="width: 12px; height: 12px; border-radius: 3px; border: 1px solid #c084fc;"></span>
+          <span style="font-size: 0.85rem; color: var(--text-secondary);">Platinum</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="width: 12px; height: 12px; border-radius: 3px; background: var(--success);"></span>
+          <span style="font-size: 0.85rem; color: var(--text-secondary);">Selected</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Curved screen indicators -->
+    <div class="glass-card" style="display: flex; flex-direction: column; align-items: center; padding: 40px; border-radius: 20px;">
+      
+      <div style="width: 70%; display: flex; flex-direction: column; align-items: center; margin-bottom: 48px;">
+        <div style="width: 100%; height: 12px; border-radius: 50%; box-shadow: 0 -8px 20px rgba(124, 58, 237, 0.45); border-top: 3px solid var(--primary); margin-bottom: 8px;"></div>
+        <span style="font-size: 0.8rem; color: var(--text-muted); letter-spacing: 4px;">SCREEN</span>
+      </div>
+
+      <div id="seats-grid" style="display: flex; flex-direction: column; gap: 16px; align-items: center; width: 100%;"></div>
+
+    </div>
+
+    <!-- Summary row -->
+    <div id="summary-panel" class="glass-panel" style="padding: 24px 40px; border-radius: 16px; display: none; justify-content: space-between; align-items: center; border: 1px solid rgba(16, 185, 129, 0.2);">
+      <div>
+        <span style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase;">Selected Seats</span>
+        <h3 id="selected-seats-text" style="font-size: 1.6rem; font-weight: 800; color: #fff; margin-top: 4px;">A1, A2</h3>
+      </div>
+      <div style="display: flex; align-items: center; gap: 40px;">
+        <div style="text-align: right;">
+          <span style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase;">Total Seat Price</span>
+          <h3 id="total-seat-price" style="font-size: 1.6rem; font-weight: 800; color: var(--success); margin-top: 4px;">₹0.00</h3>
+        </div>
+        <button id="book-seats-btn" class="btn-primary" style="padding: 16px 32px; border-radius: 12px; font-size: 1.05rem;">
+          Add Snacks & Combos →
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/seats.js"></script>
+</body>
+</html>

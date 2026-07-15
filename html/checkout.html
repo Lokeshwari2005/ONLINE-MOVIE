@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineReserve | Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <nav class="navbar">
+    <a href="home.html" class="logo">CineReserve 🎬</a>
+    <div class="nav-links">
+      <a href="home.html">Browse Movies</a>
+      <a href="profile.html">My Profile</a>
+      <span id="user-display" style="font-weight: 600; color: #fff; margin-left: 10px;">Guest</span>
+      <button id="logout-btn" class="btn-secondary" style="padding: 6px 12px; font-size: 0.85rem; display: none;">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <a href="snacks.html" class="btn-secondary" style="align-self: flex-start; padding: 8px 16px;">← Back to Snacks</a>
+
+    <div style="display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 32px; align-items: start;">
+      
+      <!-- Left side: Offers & Payment -->
+      <div style="display: flex; flex-direction: column; gap: 32px;">
+        
+        <!-- Offers -->
+        <div class="glass-panel" style="padding: 28px; border-radius: 16px;">
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 16px;">Available Offers & Promotions</h3>
+          <div id="offers-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+        </div>
+
+        <!-- Student Verification -->
+        <div class="glass-panel" style="padding: 28px; border-radius: 16px;">
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px;">Student ID Card Verification</h3>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 20px;">
+            Unlock flat 20% student discounts by providing your details.
+          </p>
+
+          <div id="verification-status" style="display: none; padding: 16px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; color: var(--success); font-weight: 600; align-items: center; gap: 8px;">
+            ✔ Student ID Verified! 20% Discount unlocked.
+          </div>
+
+          <form id="student-form" style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; gap: 16px;">
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">College / School Name</label>
+                <input type="text" id="college-input" required class="glass-input" placeholder="e.g. DIT University">
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">ID Card Image</label>
+                <input type="text" class="glass-input" disabled value="student_id_card.jpg">
+              </div>
+            </div>
+            <button type="submit" class="btn-secondary" style="align-self: flex-start;">Verify & Unlock Offer</button>
+          </form>
+        </div>
+
+        <!-- Payment selector -->
+        <div class="glass-panel" style="padding: 28px; border-radius: 16px;">
+          <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 20px;">Select Payment Method</h3>
+          
+          <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+            <button id="pay-upi-btn" class="pay-method-btn glass-panel btn-active" style="flex: 1; padding: 12px; font-weight: 600; cursor: pointer; border: 1.5px solid var(--primary); color: #fff;">UPI</button>
+            <button id="pay-card-btn" class="pay-method-btn glass-panel" style="flex: 1; padding: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--border-glass); color: var(--text-secondary);">Credit/Debit Card</button>
+          </div>
+
+          <form id="payment-form" style="display: flex; flex-direction: column; gap: 16px;">
+            <div id="upi-input-container" style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">UPI ID</label>
+              <input type="text" id="upi-input" required class="glass-input" placeholder="username@okaxis">
+            </div>
+
+            <div id="card-input-container" style="display: none; flex-direction: column; gap: 16px;">
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Card Number</label>
+                <input type="text" id="card-num-input" class="glass-input" placeholder="1234 5678 1234 5678">
+              </div>
+              <div style="display: flex; gap: 16px;">
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+                  <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Expiry Date</label>
+                  <input type="text" id="card-exp-input" class="glass-input" placeholder="MM/YY">
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+                  <label style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">CVV</label>
+                  <input type="password" id="card-cvv-input" class="glass-input" placeholder="123" maxlength="3">
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" id="pay-submit-btn" class="btn-primary" style="width: 100%; padding: 16px; border-radius: 12px; font-size: 1.1rem; margin-top: 16px;">
+              Pay & Confirm Booking
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Right side: Summary -->
+      <div class="glass-panel" style="padding: 28px; border-radius: 16px; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 100px;">
+        <h3 style="font-size: 1.1rem; font-weight: 700; border-bottom: 1px solid var(--border-glass); padding-bottom: 12px;">Order Summary</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 0.8rem; color: var(--text-secondary);">Movie</span>
+          <p id="summary-movie" style="font-weight: 600; color: #fff;"></p>
+          <p id="summary-details" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 2px;"></p>
+        </div>
+
+        <div style="height: 1px; background: var(--border-glass);"></div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem;">
+          <div style="display: flex; justify-content: space-between;">
+            <span id="ticket-count-text" style="color: var(--text-secondary);">Ticket Price (1 Seat)</span>
+            <span id="summary-ticket-price">₹0.00</span>
+          </div>
+          <div id="summary-snacks-row" style="display: none; justify-content: space-between;">
+            <span style="color: var(--text-secondary);">Snacks Add-ons</span>
+            <span id="summary-snacks-price">₹0.00</span>
+          </div>
+          <div id="summary-discount-row" style="display: none; justify-content: space-between; color: var(--success);">
+            <span id="discount-label-text">Discount</span>
+            <span id="summary-discount-price">-₹0.00</span>
+          </div>
+        </div>
+
+        <div style="height: 1px; background: var(--border-glass);"></div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 1rem; font-weight: 700;">Total Amount:</span>
+          <span id="summary-grand-total" style="font-size: 1.6rem; font-weight: 800; color: var(--success);">₹0.00</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="js/checkout.js"></script>
+</body>
+</html>

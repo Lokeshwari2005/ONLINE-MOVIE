@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineReserve | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="toast-container" id="toast">
+    <span id="toast-message">Welcome!</span>
+  </div>
+
+  <div style="display: flex; justify-content: center; align-items: center; min-height: 90vh; padding: 24px;">
+    <div class="glass-panel" style="width: 100%; max-width: 450px; padding: 40px; display: flex; flex-direction: column; gap: 24px;">
+      
+      <div style="text-align: center;">
+        <h2 id="auth-title" style="font-size: 1.8rem; font-weight: 700;">Welcome Back</h2>
+        <p id="auth-subtitle" style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px;">Login to access your bookings and offers</p>
+      </div>
+
+      <form id="auth-form" style="display: flex; flex-direction: column; gap: 18px;">
+        <div id="name-container" style="display: none; flex-direction: column; gap: 6px;">
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Full Name</label>
+          <input type="text" id="name-input" class="glass-input" placeholder="Enter your name">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <label id="login-label" style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Username or Phone Number</label>
+          <input type="text" id="login-input" required class="glass-input" placeholder="Enter name or phone">
+        </div>
+
+        <div id="phone-container" style="display: none; flex-direction: column; gap: 6px;">
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Phone Number</label>
+          <input type="tel" id="phone-input" class="glass-input" placeholder="Enter phone">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Password</label>
+          <input type="password" id="password-input" required class="glass-input" placeholder="••••••••">
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary" style="width: 100%; margin-top: 10px; padding: 12px;">Log In</button>
+      </form>
+
+      <div style="height: 1px; background: var(--border-glass);"></div>
+
+      <div style="text-align: center;">
+        <button id="toggle-auth" style="background: none; border: none; color: #c084fc; font-weight: 600; cursor: pointer; font-size: 0.9rem;">
+          New user? Create an account
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
