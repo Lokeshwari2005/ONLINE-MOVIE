@@ -1,6 +1,6 @@
 const API_BASE = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:"
   ? "http://localhost:5000"
-  : "https://your-backend-url.vercel.app";
+  : "https://online-movie-five.vercel.app";
 
 // Auth Check
 const user = JSON.parse(localStorage.getItem("user"));
