@@ -1,4 +1,6 @@
-const API_BASE = "https://your-backend-url.vercel.app";
+const API_BASE = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.protocol === "file:"
+  ? "http://localhost:5000"
+  : "https://your-backend-url.vercel.app";
 let isLogin = true;
 
 const toast = document.getElementById("toast");
