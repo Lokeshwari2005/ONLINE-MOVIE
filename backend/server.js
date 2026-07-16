@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const db = require("./db");
@@ -602,7 +603,13 @@ app.get("/profile/:userId", (req, res) => {
 });
 
 
-// Start Server
-app.listen(5000, () => {
-    console.log("Server Running on Port 5000");
-});
+// Export app for Vercel serverless functions
+module.exports = app;
+
+// Start Server (only when not running in production serverless environments)
+if (process.env.NODE_ENV !== "production") {
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, () => {
+        console.log(`Server Running on Port ${PORT}`);
+    });
+}

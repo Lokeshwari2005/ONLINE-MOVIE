@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000";
+const API_BASE = "https://your-backend-url.vercel.app";
 
 // Auth Check
 const user = JSON.parse(localStorage.getItem("user"));
